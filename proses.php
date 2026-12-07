@@ -15,6 +15,20 @@ if (!is_string($nama) || !is_string($email) ||
 $nama = trim($nama);
 $email = trim($email);
 $pesan = trim($pesan);
+$errors = [];
+if ($nama === "" || mb_strlen($nama, "UTF-8") > 80) {
+    $errors[] = "Nama wajib diisi, maksimal 80 karakter.";
+}
+if (mb_strlen($email, "UTF-8") > 120 ||
+    filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+    $errors[] = "Email belum valid atau terlalu panjang.";
+}
+if ($pesan === "" || mb_strlen($pesan, "UTF-8") > 500) {
+    $errors[] = "Pesan wajib diisi, maksimal 500 karakter.";
+}
+if ($errors) {
+ http_response_code(422);
+}
 
 ?>
 <!doctype html>
